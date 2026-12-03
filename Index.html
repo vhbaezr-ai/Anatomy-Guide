@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy and Health Exam Guide</title>
+<style>
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --ink:#14213d; --muted:#556079; --line:#d3dae6;
+  --sag:#2f6fb5; --cor:#c8453f; --trans:#3f8a34; --mark:#e8eefb;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e131c; --surface:#161d2a; --ink:#e7ebf3; --muted:#9aa5ba; --line:#2a3447;
+    --sag:#6aa6ec; --cor:#f0827b; --trans:#7cc56e; --mark:#1d2a44; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e131c; --surface:#161d2a; --ink:#e7ebf3; --muted:#9aa5ba; --line:#2a3447;
+  --sag:#6aa6ec; --cor:#f0827b; --trans:#7cc56e; --mark:#1d2a44; color-scheme:dark;
+}
+:root{box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sag);outline-offset:2px}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1100px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;padding:2rem 1.25rem;border-right:1px solid var(--line);overflow-y:auto}
+nav strong{font:700 1.15rem var(--serif);display:block;margin-bottom:1rem}
+nav a{display:block;padding:.4rem .6rem;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{background:var(--mark);color:var(--ink)}
+nav button{margin-top:1rem;font:inherit;font-size:.85rem;background:none;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+main{padding:2.5rem 1.5rem 4rem;max-width:760px}
+
+header h1{font:700 clamp(2.2rem,6vw,3.4rem)/1.05 var(--serif);margin:0 0 .6rem;letter-spacing:-.01em}
+header p{color:var(--muted);margin:0 0 1.2rem;max-width:52ch}
+.planes{display:flex;gap:.5rem;flex-wrap:wrap}
+.planes span{padding:.3rem .8rem;border-radius:99px;color:#fff;font-size:.9rem;font-weight:600}
+
+section{margin-top:3.2rem}
+h2{font:700 1.8rem/1.2 var(--serif);margin:0 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--ink)}
+h3{font:700 1.15rem var(--serif);margin:1.6rem 0 .5rem}
+p{margin:.5rem 0}
+ul,ol{padding-left:1.3rem;margin:.5rem 0}
+li{margin:.25rem 0}
+dfn,.t{font-style:normal;font-weight:700;background:var(--mark);padding:0 .25em;border-radius:3px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.cols .card{margin:0}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--mark)}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em}
+.sag{background:var(--sag)}.cor{background:var(--cor)}.trans{background:var(--trans)}
+
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:10px;overflow:hidden;max-width:520px;margin:1rem 0;background:var(--surface)}
+.grid9 div{padding:1rem .5rem;text-align:center;border:1px solid var(--line);font-weight:600;font-size:.95rem;min-height:4.6rem;display:flex;align-items:center;justify-content:center}
+.grid9 div:nth-child(5){background:var(--mark)}
+.grid9 small{display:block;font-weight:400;color:var(--muted)}
+
+.tree{list-style:none;padding-left:0}
+.tree ul{list-style:none;padding-left:1.2rem;margin:.3rem 0 .3rem .5rem;border-left:2px solid var(--line)}
+.tree li{margin:.45rem 0}
+
+.pill{display:inline-block;background:var(--mark);border-radius:6px;padding:.1rem .5rem;margin:.15rem .15rem .15rem 0;font-size:.92rem}
+.big{font:700 2.4rem/1 var(--serif);color:var(--sag)}
+
+@media (max-width:800px){
+  .layout{display:block}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:1rem}
+  nav div{display:flex;flex-wrap:wrap;gap:.2rem}
+  main{padding:1.5rem 1rem 3rem}
+}
+@media print{nav{display:none}.layout{display:block}body{background:#fff}section{break-inside:avoid-page}}
+
+[hidden]{display:none!important}
+.views{display:flex;flex-direction:column;gap:.2rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.views a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.bar{height:10px;background:var(--mark);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sag)}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:.5rem 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sag)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--trans);background:color-mix(in srgb,var(--trans) 20%,var(--surface))}
+.opt.bad{border-color:var(--cor);background:color-mix(in srgb,var(--cor) 20%,var(--surface))}
+.btn{font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:.7rem 1.2rem;cursor:pointer;margin-top:.8rem}
+.why{background:var(--mark);border-left:4px solid var(--sag);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0 0}
+.meta{color:var(--muted);margin:.7rem 0 0;font-size:.92rem}
+.qtext{font:700 1.3rem/1.35 var(--serif);margin:.2rem 0 .6rem}
+.score{font:700 4.2rem/1 var(--serif)}
+.row{display:grid;grid-template-columns:150px 1fr 56px;gap:.6rem;align-items:center;margin:.45rem 0;font-size:.95rem}
+.row .bar{height:12px}
+.low i{background:var(--cor)}.good i{background:var(--trans)}
+.miss{border-left:4px solid var(--cor);padding-left:.8rem;margin:.8rem 0}
+.seg{font:inherit;font-size:.92rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem;margin:.2rem .3rem .2rem 0;cursor:pointer}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.part{margin-top:4rem;padding:.8rem 1rem;background:var(--ink);color:var(--bg);border-radius:8px;font:700 1.15rem var(--serif)}
+.navpart{display:block;margin:.8rem .6rem .2rem;font-size:.8rem;font-weight:700;color:var(--muted)}
+@media (max-width:800px){.views{flex-direction:row;border-bottom:0;padding-bottom:0;margin-bottom:.4rem}.row{grid-template-columns:110px 1fr 48px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Sections">
+  <strong>Study guide</strong>
+  <div class="views">
+    <a href="#" id="v-guide">Study guide</a>
+    <a href="#test" id="v-test">Take the test</a>
+  </div>
+  <div id="guide-links">
+    <a href="#basics">Basic concepts</a>
+    <a href="#position">Anatomical position</a>
+    <a href="#planes">Planes</a>
+    <a href="#abdomen">Abdominal regions</a>
+    <a href="#segments">Body segments</a>
+    <a href="#cavities">Body cavities</a>
+    <a href="#tissues">Tissues</a>
+    <span class="navpart">Health and disease</span>
+    <a href="#dimensions">Dimensions of man</a>
+    <a href="#lifestyle">Lifestyle</a>
+    <a href="#health">Health and disease</a>
+    <a href="#factors">Factors and classification</a>
+    <a href="#epidemiology">Epidemiology and natural history</a>
+    <a href="#prevention">Levels of prevention</a>
+  </div>
+  <button id="theme" type="button">Toggle dark mode</button>
+</nav>
+
+<main>
+<div id="guide-view">
+<header>
+  <h1>Anatomy and health exam guide</h1>
+  <p>Everything from the class slides in one place: concepts, position, planes, regions, segments, cavities and tissues, plus health and disease.</p>
+  <div class="planes" aria-label="Plane colors used in this guide">
+    <span class="sag" style="background:var(--sag)">Sagittal</span>
+    <span style="background:var(--cor)">Coronal</span>
+    <span style="background:var(--trans)">Transverse</span>
+  </div>
+</header>
+
+<section id="basics">
+  <h2>Basic concepts</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0">Anatomy</h3>
+      <p>The science that studies the <dfn>composition and structure</dfn> of living beings, such as animals and plants.</p>
+      <p><b>Human anatomy:</b> we only study the human body.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Physiology</h3>
+      <p>A branch of <dfn>Biology</dfn> that studies the <dfn>basic functions of the organs</dfn> in living beings.</p>
+      <p><b>Human physiology:</b> we only study the functions of the human body.</p>
+    </div>
+  </div>
+</section>
+
+<section id="position">
+  <h2>Standard anatomical position</h2>
+  <p>The <dfn>starting position</dfn> used to learn the basics. It is achieved by:</p>
+  <ol class="card">
+    <li>Standing straight</li>
+    <li>In front of the observer</li>
+    <li>Head held up high</li>
+    <li>Eyes forward</li>
+    <li>Arms and hands falling naturally alongside the body</li>
+    <li>Palms of the hands facing forward</li>
+    <li>Legs with a natural separation between them</li>
+    <li>Toes parallel to each other</li>
+  </ol>
+  <p>Position matters: we use very specific terms for the location of organs, their <b>planes</b>, <b>segments</b> and <b>cavities</b>. Some terms describe a <b>location</b>, others an <b>imaginary plane</b>, others <b>regions</b> of the body.</p>
+</section>
+
+<section id="planes">
+  <h2>Anatomical planes</h2>
+  <p>Using imagination, we make 3 cuts on the body. Each one divides the body in half. The planes let us understand the <dfn>position</dfn> and <dfn>direction</dfn> of body structures.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Plane</th><th>Divides the body into</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot sag"></span><b>Sagittal</b></td><td><b>Right</b> side and <b>left</b> side<br>(the median sagittal plane splits the body down the middle)</td></tr>
+      <tr><td><span class="dot cor"></span><b>Coronal</b> (frontal)</td><td><b>Anterior</b> (frontal or ventral) and <b>posterior</b> (back or dorsal)</td></tr>
+      <tr><td><span class="dot trans"></span><b>Transverse</b> (transversal)</td><td><b>Superior</b> (cephalic) and <b>inferior</b> (caudal)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="abdomen">
+  <h2>Abdomen: topographic anatomy</h2>
+  <p>The abdomen is divided by <b>2 sagittal (vertical)</b> and <b>2 transversal (horizontal)</b> imaginary lines, forming quadrants:</p>
+  <ol>
+    <li><b>Upper horizontal line:</b> parallel to the umbilical line, at the level of the lowest points of the <dfn>10th costal cartilages</dfn>.</li>
+    <li><b>Lower horizontal line:</b> parallel to the first one, passing through the highest points of the <dfn>iliac crests</dfn> seen from the front.</li>
+    <li><b>2 vertical lines:</b> parallel to the umbilical line, passing through the <dfn>midclavicular line</dfn> and the <dfn>mammillary points</dfn>.</li>
+  </ol>
+  <p>These lines, or planes, create <b>9 abdominal regions</b>:</p>
+  <div class="grid9" role="table" aria-label="Nine abdominal regions">
+    <div>Right hypochondriac</div><div>Epigastric</div><div>Left hypochondriac</div>
+    <div>Right lumbar</div><div>Umbilical</div><div>Left lumbar</div>
+    <div>Right iliac</div><div>Hypogastric</div><div>Left iliac</div>
+  </div>
+  <p style="color:var(--muted)">The grid is shown as if you were facing the patient, so the patient's right is on your left.</p>
+</section>
+
+<section id="segments">
+  <h2>Segments of the human body</h2>
+  <p>For study, the body is divided into <b>3 segments</b>:</p>
+  <div class="cols">
+    <div class="card"><h3 style="margin-top:0">1. Head and neck</h3>
+      <p>The head is divided into <b>skull</b> and <b>face</b>.</p>
+      <p>It is separated from the <b>thorax</b> by the <b>neck</b>.</p></div>
+    <div class="card"><h3 style="margin-top:0">2. Torso</h3>
+      <p>Includes the thorax (thoracic cage) and the abdomen.</p></div>
+    <div class="card"><h3 style="margin-top:0">3. Extremities</h3>
+      <p>Divided into upper and lower limbs.</p>
+      <p><b>Upper limbs:</b> arm, forearm and hand.</p>
+      <p><b>Lower limbs:</b> thigh, leg and foot.</p></div>
+  </div>
+</section>
+
+<section id="cavities">
+  <h2>Body cavities</h2>
+  <p>Cavities are special <dfn>hollow areas</dfn> whose main purpose is to <b>house the vital organs</b>. There are <b>2 main cavities</b>: dorsal and ventral.</p>
+
+  <ul class="tree card">
+    <li><b>Dorsal cavity</b>
+      <ul>
+        <li><b>Cranial cavity:</b> where the brain is.</li>
+        <li><b>Spinal (vertebral) cavity:</b> formed by 5 different sections of vertebrae, which house the <dfn>spinal cord</dfn>.
+          <div style="margin-top:.4rem">
+            <span class="pill">7 cervical</span><span class="pill">12 thoracic</span><span class="pill">5 lumbar</span><span class="pill">Sacrum</span><span class="pill">Coccyx</span>
+          </div>
+        </li>
+      </ul>
+    </li>
+    <li><b>Ventral cavity</b> <span style="color:var(--muted)">(divided by the <dfn>diaphragm</dfn>, shaped like a parachute)</span>
+      <ul>
+        <li><b>Thoracic cavity</b> (thorax)
+          <ul>
+            <li>Separated into 2 compartments by the <dfn>mediastinum</dfn>, a cover that surrounds the lungs on one part.</li>
+            <li><b>Lungs</b> sit on either side.</li>
+            <li>The mediastinum surrounds the <b>esophagus, trachea, thymus gland</b> and <b>heart</b>.</li>
+          </ul>
+        </li>
+        <li><b>Abdominopelvic cavity</b>
+          <ul>
+            <li><b>Abdominal cavity</b> contains: stomach, liver, gallbladder, pancreas, spleen, kidneys, intestines (large and small) and ureters.</li>
+            <li><b>Pelvic cavity</b> (pelvis), the lower part of the ventral cavity, houses: urinary bladder; colon and rectum (last parts of the large intestine); reproductive organs.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Abdominal cavity organs</h3>
+  <div class="card">
+    <span class="pill">Stomach</span><span class="pill">Liver</span><span class="pill">Gallbladder</span><span class="pill">Pancreas</span><span class="pill">Spleen</span><span class="pill">Kidneys</span><span class="pill">Intestines (large and small)</span><span class="pill">Ureters</span>
+  </div>
+
+  <h3>Other cavities in the head</h3>
+  <div class="card">
+    <span class="pill">Oral cavity</span><span class="pill">Nasal cavity</span><span class="pill">Orbital cavity</span><span class="pill">Ear canal</span>
+  </div>
+</section>
+
+<section id="tissues">
+  <h2>Tissues</h2>
+
+  <h3>Adipose tissue</h3>
+  <div class="card">
+    <p>Also known as <dfn>fat tissue</dfn>.</p>
+    <div class="cols" style="margin-top:.6rem">
+      <div><b>We use it to:</b>
+        <ol><li>Store energy</li><li>Protect the organs</li><li>Insulate against cold</li></ol></div>
+      <div><b>It is found in:</b>
+        <ol><li>The surface of the heart</li><li>Under the skin (subcutaneous fat)</li><li>Around the kidneys</li></ol></div>
+    </div>
+  </div>
+
+  <h3>Blood</h3>
+  <div class="card">
+    <p>It counts as a tissue because it <b>originates in the bones</b> and contains potential molecular fibers in the form of <dfn>fibrinogen</dfn>.</p>
+    <p><b>Blood plasma</b> contains the blood cells and is composed of:</p>
+    <div class="cols" style="margin:.6rem 0">
+      <div><span class="big">92%</span> water</div>
+      <div><span class="big">8%</span> solutes</div>
+    </div>
+    <ol>
+      <li><b>Water</b> (92%)</li>
+      <li><b>Electrolytes</b> (inorganic ions): Na, K, Ca, Mg, etc.</li>
+      <li><b>Solutes</b> (8%)</li>
+      <li><b>Gases:</b> O<sub>2</sub>, CO<sub>2</sub></li>
+      <li><b>Proteins:</b> albumin, globulin, fibrinogen</li>
+      <li><b>Nutrients:</b> glucose, lipids, phospholipids</li>
+      <li><b>Nitrogenous waste:</b> urea, ammonia, uric acid</li>
+      <li><b>Regulatory substances:</b> hormones and enzymes</li>
+    </ol>
+  </div>
+
+  <h3>Muscular tissue</h3>
+  <div class="card">
+    <p>Elongated cells found in most of our body. There are <b>3 types</b>:</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Type</th><th>Control</th><th>Where / how</th></tr></thead>
+      <tbody>
+        <tr><td><b>Skeletal</b></td><td>Voluntary</td><td>Anchored by tendons to the bones</td></tr>
+        <tr><td><b>Smooth</b></td><td>Involuntary</td><td>In the walls of organs and structures like the esophagus, blood vessels, and arrector pili in the skin (erection of the hair)</td></tr>
+        <tr><td><b>Cardiac</b></td><td>Involuntary</td><td><b>Only</b> found in the heart</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3>Nervous tissue</h3>
+  <div class="card">
+    <p>The main component of the <dfn>brain</dfn> and <dfn>spinal cord</dfn>. It is composed of <b>neurons</b> (nerve cells), which <b>receive and transmit impulses</b>.</p>
+    <p><b>Functions:</b></p>
+    <ul>
+      <li>Sensory input</li><li>Integration</li><li>Control of muscles and glands</li><li>Homeostasis</li><li>Mental activity</li>
+    </ul>
+    <p><b>Parts of a neuron</b> (from the diagram): dendrites, cell body, nucleus, axon, myelin sheath, Schwann cell, nodes of Ranvier, synaptic knobs. Signals travel from the dendrites toward the synaptic knobs.</p>
+  </div>
+</section>
+
+<p class="part">Part 2: Health and disease</p>
+
+<section id="dimensions">
+  <h2>The three dimensions of man</h2>
+  <p>The Venn diagram shows <b>biological</b>, <b>psychological</b> and <b>social</b> dimensions overlapping to form <dfn>Man</dfn>. The slides develop the last two.</p>
+  <div class="cols">
+    <div class="card"><h3 style="margin-top:0">Psychological</h3>
+      <p>Studies the <dfn>mind</dfn>, <dfn>personality</dfn> and <dfn>interpersonal relations</dfn>.</p>
+      <p><b>Needs:</b> protection, control, acceptance, belonging, security, stimulus, information, education.</p>
+      <p><b>Capabilities:</b> synthesis, perception, memorization, comprehension, analysis, evaluation, imagination, intuition.</p></div>
+    <div class="card"><h3 style="margin-top:0">Social</h3>
+      <p>Studies the <dfn>laws</dfn>, the <dfn>relations</dfn> and the <dfn>culture</dfn> of man.</p>
+      <p><b>Needs:</b> respect, attention, adaptation, comprehension, communication, compassion.</p>
+      <p><b>Capabilities:</b> love, learn, share, help, consider, respect, work, cooperate, tolerate, teach.</p></div>
+  </div>
+  <h3>The mind has 3 elements</h3>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><td><b>Id</b></td><td>The set of uncoordinated instinctual trends.</td></tr>
+      <tr><td><b>Super-Ego</b></td><td>Plays the critical and moralizing role. It can stop you from doing things your Id may want.</td></tr>
+      <tr><td><b>Ego</b></td><td>The organized, realistic part that mediates between the desires of the Id and the Super-Ego.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Social dimension: roles</h3>
+  <p>Everything related to interactions with other people. Man is "inserted" in society and has to fulfill roles:</p>
+  <div class="card"><span class="pill">Family (father, husband/wife, son)</span><span class="pill">Professional (place of work, vital for development)</span><span class="pill">Student (crucial from teen to adult)</span><span class="pill">Community</span></div>
+</section>
+
+<section id="lifestyle">
+  <h2>Lifestyle</h2>
+  <p><dfn>Lifestyle</dfn> is the sum of all the behaviors and habits of a person, which will have an impact on the quality of his future life.</p>
+  <h3>Risk factors</h3>
+  <p>Conditions that make the risk of contracting a specific disease higher. They can be <b>voluntary</b> or <b>involuntary</b>. Examples:</p>
+  <ul>
+    <li><b>Smoking:</b> raises the probability of lung or cardiovascular disease and the high probability of cancer.</li>
+    <li><b>Drinking:</b> raises the probability of hepatic and renal failure, and certain death.</li>
+  </ul>
+  <h3>Influences on our lifestyle</h3>
+  <div class="cols">
+    <div class="card"><b>Cultural</b><br>Social norms, values, celebrations and traditions in our family or country.</div>
+    <div class="card"><b>Friendship</b><br>Group pressure: the need to belong can force a person into dangerous habits (tobacco, alcohol, drugs) just to feel accepted.</div>
+    <div class="card"><b>Communication media</b><br>TV, radio and internet induce habits that impact health.</div>
+    <div class="card"><b>Location</b><br>The neighborhood or geographical place where the person lives.</div>
+  </div>
+  <h3>Choices in lifestyle</h3>
+  <p>Accepting our lifestyle choices with responsibility indicates <dfn>personal maturity</dfn>. We make the choices, and we alone are held responsible for the results.</p>
+  <h3>A healthy lifestyle would be</h3>
+  <ul class="card">
+    <li>Sleep daily <b>8 hours</b></li>
+    <li>Have a <b>balanced diet</b></li>
+    <li>Avoid drugs, alcohol and tobacco</li>
+    <li><b>20 to 30 minutes</b> of exercise or physical activity at least <b>3 times a week</b></li>
+    <li>Stay within our weight limit</li>
+    <li>Practice meditation or relaxation techniques</li>
+  </ul>
+</section>
+
+<section id="health">
+  <h2>Health, disease and homeostasis</h2>
+  <div class="card"><b>Health (WHO):</b> a state of complete physical, mental and social well-being and not merely the absence of disease.</div>
+  <div class="card"><b>René Dubos:</b> states of health or disease are the expressions of the success or failure experienced by the organism in its efforts to respond adaptively to environmental challenges.</div>
+  <div class="card"><b>Medically,</b> health can be defined as the absence of disease.</div>
+  <div class="card"><b>Disease:</b> any condition that impairs normal function, and is therefore associated with dysfunction of normal homeostasis.<br><span style="color:var(--muted)">Slide example: a heart attack, where a blood clot and cholesterol plaque in a coronary artery leave dying muscle next to healthy muscle.</span></div>
+  <h3>Homeostasis</h3>
+  <ul>
+    <li>From the Greek <i>homeo</i> ("constant") and <i>stasis</i> ("stable"): <dfn>remaining stable or remaining the same</dfn>.</li>
+    <li>All the organs in the body are bound to homeostasis.</li>
+    <li>When a disease affects the body, homeostasis is interrupted, the equilibrium is broken and health is lost.</li>
+    <li>External factors like weather and stress can affect it.</li>
+  </ul>
+</section>
+
+<section id="factors">
+  <h2>Factors that affect our health</h2>
+  <div class="cols">
+    <div class="card"><b>Host</b><br>Any living being that, under natural circumstances, allows the nourishment, subsistence or housing of a causal agent.</div>
+    <div class="card"><b>Agent</b><br>Any power, principle or substance capable of acting and harming the organism. Its presence produces a disease.</div>
+  </div>
+  <p>The slides' example is the malaria life cycle, with mosquito stages and human liver and blood stages.</p>
+  <p><b>Abstract factors:</b> like genetic inheritance. <b>More direct factors:</b> like the physical environment and social behavior.</p>
+  <h3>The four factors around health</h3>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><td><b>Chemical</b></td><td>Organic, inorganic</td></tr>
+      <tr><td><b>Infectious</b></td><td>Virus, bacteria, fungi, parasites</td></tr>
+      <tr><td><b>Metabolic</b></td><td>Diseases, catabolism, anabolism</td></tr>
+      <tr><td><b>Physical</b></td><td>Radiations, traumatisms</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Infectious agents</h3>
+  <ol>
+    <li><b>Pathogenicity:</b> the potential capacity of certain species of microbes or viruses to cause a disease.</li>
+    <li><b>Virulence:</b> the ability of the organism or parasite to invade the tissues of the host.</li>
+    <li><b>Antigenic power:</b> the capability of the substance to provoke harm.</li>
+  </ol>
+  <p><b>Physical agents:</b> change in temperature, gas or liquid pressure, radiation, electricity.</p>
+  <p><b>Chemical agents:</b> a wide variety of compounds. The most prominent groups are <dfn>drugs</dfn> and <dfn>toxic substances</dfn>.</p>
+  <h3>Metabolic disease</h3>
+  <p>Metabolism is the process the body uses to obtain or produce energy from food. In a metabolic disease there are <b>abnormal chemical reactions</b> that interrupt the normal process, by producing a lot or not enough for the body to function properly.</p>
+  <div class="card"><b>Metabolic syndrome (Syndrome X):</b><br>
+    <span class="pill">Central obesity</span><span class="pill">High blood pressure</span><span class="pill">High triglycerides</span><span class="pill">Low HDL-cholesterol</span><span class="pill">Insulin resistance</span></div>
+  <h3>Classification of diseases</h3>
+  <div class="card"><span class="pill">Infectocontagious</span><span class="pill">Degenerative</span><span class="pill">Deficiencies</span><span class="pill">Work related</span></div>
+</section>
+
+<section id="epidemiology">
+  <h2>Epidemiology and natural history of disease</h2>
+  <div class="card"><b>Epidemiology:</b> the part of Medicine that studies the <dfn>incidence</dfn>, <dfn>distribution</dfn> and <dfn>ethology</dfn> of diseases (spelled this way on the slide).<br>
+    It has a very important role in Medicine: through it we gather information on a specific disease, which helps us take the right decisions when containing an <b>outbreak</b>.</div>
+  <h3>Natural history of disease</h3>
+  <p>The description of the <dfn>uninterrupted progression</dfn> of a disease in an individual, from the moment of <b>exposure to causal agents</b> until <b>recovery or death</b>.</p>
+  <p>If health is not restored, the disease can follow one or more of these paths:</p>
+  <div class="card"><span class="pill">Acute</span><span class="pill">Chronic</span><span class="pill">Consequences of the disease</span><span class="pill">Death</span></div>
+  <h3>Timeline of a disease</h3>
+  <ol class="card">
+    <li><b>Biological onset of disease</b> (after primary prevention: promoting health)</li>
+    <li><b>Preclinical phase:</b> no symptoms yet. Screening and early detection (secondary prevention) can improve the outcome here.</li>
+    <li><b>Symptoms appear:</b> the clinical phase begins.</li>
+    <li><b>Diagnosis (Dx)</b>, then <b>therapy begins</b></li>
+    <li><b>Outcome</b>, with tertiary prevention: rehabilitation and support</li>
+  </ol>
+</section>
+
+<section id="prevention">
+  <h2>Levels of prevention</h2>
+  <p>Disease has a <b>pre-pathogenic stage</b> (agent, host and environment interact; example: type 2 diabetes, with people with or without risk factors) and a <b>pathogenic stage</b> (complicated, uncontrolled and under-control patients, and patients with sequelae). There are <b>3 levels of prevention</b>:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Level</th><th>Stage</th><th>Focus</th></tr></thead>
+    <tbody>
+      <tr><td><b>Primary</b></td><td>Pre-pathogenic stage</td><td>Health promotion and protection (nutrition, health education, immunizations). Protection against specific health problems: immunizations, vitamins, hand washing; exercise, nutrition and fire safety programs, D.A.R.E.</td></tr>
+      <tr><td><b>Secondary</b></td><td>Pre-clinical and clinical</td><td>Diagnosis and early treatment; limiting the progress of the disease (preventing complications). Early identification of health problems to identify people in early stages and limit disability: physical exam, dental checks.</td></tr>
+      <tr><td><b>Tertiary</b></td><td>Disability</td><td>Restoration and rehabilitation. Begins after an illness or disability is fixed and stabilized. Helps restore the client to the optimal level of health within the constraints of the disability.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Tree of the natural history</h3>
+  <div class="card">
+    <p><b>Disease</b> splits into two stages:</p>
+    <ul>
+      <li><b>Pre-pathogenic stage</b> &rarr; primary prevention &rarr; health promotion (health education) and specific protection</li>
+      <li><b>Pathogenic stage</b> &rarr; secondary prevention &rarr; diagnosis and early treatment (opportune diagnosis, adequate treatment), limitation of the progress of the disease (damage limitation)</li>
+      <li><b>Pathogenic stage</b> &rarr; tertiary prevention &rarr; rehabilitation (physical, mental and social)</li>
+    </ul>
+  </div>
+  <h3>The importance of your medical history</h3>
+  <p>Writing your own medical history lets you know first hand:</p>
+  <ol>
+    <li>Your <b>past medical history and family diseases</b>, to know your health risks.</li>
+    <li>To <b>seek medical attention earlier</b>.</li>
+    <li>To take <b>preventive actions</b> that allow you to prolong your life.</li>
+  </ol>
+</section>
+</div>
+
+<div id="test-view" hidden>
+  <header>
+    <h1>Practice test</h1>
+    <p>Questions are drawn at random from the guide. Choose how many you want, or limit the test to a single topic. You get your score, a breakdown by topic and the concepts to review.</p>
+  </header>
+  <div id="quiz"></div>
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('theme'),r=document.documentElement;
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+
+<script>
+(function(){
+var T=[["Basic concepts","basics"],["Anatomical position","position"],["Planes","planes"],["Abdominal regions","abdomen"],["Body segments","segments"],["Body cavities","cavities"],["Tissues","tissues"],["Dimensions of man","dimensions"],["Lifestyle","lifestyle"],["Health, disease and homeostasis","health"],["Factors and classification","factors"],["Epidemiology and natural history","epidemiology"],["Levels of prevention","prevention"]];
+/* [topic, question, correct answer, wrong, wrong, wrong] */
+var Q=[
+[0,"Which science studies the composition and structure of living beings?","Anatomy","Physiology","Pathology","Embryology"],
+[0,"Physiology studies...","The basic functions of the organs in living beings","The structure of the bones","Only the position of organs","Only plants"],
+[0,"Human anatomy studies...","Only the human body","Animals and plants","Only the functions of organs","Only the brain"],
+[1,"In the standard anatomical position, the palms face...","Forward","Backward","Toward the thighs","Upward"],
+[1,"In the standard anatomical position, the eyes look...","Forward","Down at the feet","Up at the ceiling","They are closed"],
+[1,"The standard anatomical position is achieved by standing...","Straight, in front of the observer","Lying face down","Sitting with legs crossed","With arms crossed over the chest"],
+[1,"In the standard anatomical position, the toes are...","Parallel to each other","Pointing outward","Pointing inward","Touching each other"],
+[2,"How many anatomical planes do we use to divide the body?","3","2","4","9"],
+[2,"The sagittal plane divides the body into...","Right and left sides","Anterior and posterior","Superior and inferior","Upper and lower limbs"],
+[2,"The coronal plane divides the body into...","Anterior and posterior","Right and left","Superior and inferior","Head and torso"],
+[2,"The transverse plane divides the body into...","Superior and inferior","Right and left","Anterior and posterior","Front and back"],
+[2,"Another name for the coronal plane is...","Frontal","Median","Caudal","Cephalic"],
+[2,"Which term is another name for superior?","Cephalic","Caudal","Ventral","Dorsal"],
+[2,"Which term is another name for inferior?","Caudal","Cephalic","Ventral","Frontal"],
+[2,"Posterior is also called...","Dorsal (back)","Ventral","Cephalic","Frontal"],
+[3,"How many regions does the abdomen have?","9","4","6","12"],
+[3,"Which region is in the center of the abdomen?","Umbilical","Epigastric","Hypogastric","Right lumbar"],
+[3,"Which region lies directly above the umbilical region?","Epigastric","Hypogastric","Right iliac","Left lumbar"],
+[3,"Which region lies directly below the umbilical region?","Hypogastric","Epigastric","Left hypochondriac","Right lumbar"],
+[3,"The lower horizontal line passes through...","The highest points of the iliac crests","The lowest points of the 10th costal cartilages","The umbilicus only","The midclavicular line"],
+[3,"The upper horizontal line is at the level of...","The lowest points of the 10th costal cartilages","The iliac crests","The mammillary points","The pubic bone"],
+[3,"The two vertical lines pass through...","The midclavicular line and mammillary points","The iliac crests","The 10th costal cartilages","The spine"],
+[4,"Into which 3 segments is the body divided for study?","Head and neck, torso, extremities","Head, thorax, abdomen","Skull, face, neck","Arms, legs, trunk"],
+[4,"The head is divided into...","Skull and face","Neck and thorax","Brain and spine","Face and torso"],
+[4,"The head is separated from the thorax by the...","Neck","Diaphragm","Mediastinum","Clavicle"],
+[4,"The upper limb is formed by...","Arm, forearm and hand","Thigh, leg and foot","Arm, thigh and hand","Forearm, leg and foot"],
+[4,"The lower limb is formed by...","Thigh, leg and foot","Arm, forearm and hand","Thigh, forearm and foot","Arm, leg and hand"],
+[5,"What are the 2 main body cavities?","Dorsal and ventral","Thoracic and cranial","Spinal and pelvic","Oral and nasal"],
+[5,"What is the main purpose of the cavities?","To house the vital organs","To store fat","To produce blood","To anchor muscles"],
+[5,"The cranial cavity is where the ... is.","Brain","Heart","Spinal cord","Thymus"],
+[5,"The spinal cavity houses the...","Spinal cord","Brain","Heart","Esophagus"],
+[5,"How many different sections of vertebrae form the spinal cavity?","5","3","7","12"],
+[5,"How many thoracic vertebrae are there?","12","7","5","9"],
+[5,"The ventral cavity is divided into thoracic and abdominopelvic cavities by the...","Diaphragm","Mediastinum","Sternum","Pericardium"],
+[5,"The mediastinum separates the thoracic cavity into 2 compartments. Which structure does it surround?","Heart","Stomach","Liver","Kidneys"],
+[5,"Which organ is in the abdominal cavity?","Spleen","Heart","Trachea","Thymus gland"],
+[5,"Which of these is housed in the pelvic cavity?","Urinary bladder","Stomach","Liver","Spleen"],
+[5,"The colon and rectum are the last parts of the...","Large intestine","Small intestine","Stomach","Ureters"],
+[5,"Which of these is another cavity in the head?","Orbital cavity","Pelvic cavity","Abdominal cavity","Thoracic cavity"],
+[5,"The diaphragm is shaped like a...","Parachute","Dome tent","Ring","Cone"],
+[6,"Adipose tissue is also known as...","Fat tissue","Muscle tissue","Nerve tissue","Blood plasma"],
+[6,"Which is a function of adipose tissue?","Insulation against cold","Transmitting nerve impulses","Contracting to move bones","Producing hormones"],
+[6,"Subcutaneous fat is found...","Under the skin","Around the brain","Inside the bones","Inside the lungs"],
+[6,"What percentage of blood plasma is water?","92%","8%","50%","75%"],
+[6,"Which of these is a plasma protein?","Albumin","Glucose","Urea","Sodium"],
+[6,"Which of these is a nitrogenous waste in plasma?","Urea","Albumin","Glucose","Fibrinogen"],
+[6,"Which type of muscle is anchored by tendons to the bones?","Skeletal","Smooth","Cardiac","Nervous"],
+[6,"Which muscle is found ONLY in the heart?","Cardiac","Smooth","Skeletal","Voluntary"],
+[6,"Smooth muscle is found in...","Walls of organs and blood vessels","Only the heart","Attached to bones","The brain"],
+[6,"Nervous tissue is composed of...","Neurons","Fibrinogen","Tendons","Adipocytes"],
+[6,"Which is a function of nervous tissue?","Sensory input and integration","Storing energy","Carrying electrolytes","Anchoring tendons"]
+];
+var E=[
+"Anatomy is defined as the science that studies the composition and structure of living beings. Physiology is different: it studies how organs work.",
+"Physiology is the branch of Biology that studies the basic functions of the organs. Structure belongs to anatomy.",
+"Anatomy in general covers animals and plants too. Human anatomy narrows it down to only the human body.",
+"Palms facing forward is step 6 of the standard anatomical position, the fixed starting position that every directional term is based on.",
+"Eyes forward is step 4 of the standard anatomical position, together with the head held up high.",
+"The standard position is: standing straight, in front of the observer, head up, eyes forward, arms alongside the body, palms forward, legs naturally apart, toes parallel.",
+"Step 8 of the standard position: the toes are parallel to each other, while the legs have a natural separation between them.",
+"We use our imagination to make 3 cuts on the body: sagittal, coronal and transverse. Each one divides the body in half.",
+"The sagittal plane divides the body in half giving a right side and a left side. The median sagittal plane is the one that splits the body exactly down the middle.",
+"The coronal plane gives an anterior part (frontal or ventral) and a posterior part (back or dorsal).",
+"The transverse plane is the horizontal cut: it gives a superior part (cephalic) and an inferior part (caudal).",
+"The slides call this plane Coronal or Frontal. They are two names for the same cut, which separates front from back.",
+"Superior (toward the head) is also called cephalic. Caudal is the matching term for inferior.",
+"Inferior is also called caudal. Cephalic is the term for superior.",
+"Posterior means the back of the body, which is also called dorsal. Anterior is frontal or ventral.",
+"2 vertical (sagittal) lines and 2 horizontal (transversal) lines cross to form a 3 by 3 grid, which gives 9 abdominal regions.",
+"The umbilical region is the middle square of the 3 by 3 grid, around the navel. The epigastric and hypogastric regions are above and below it.",
+"The top middle square, directly above the umbilical region, is the epigastric region. The hypochondriac regions are on its sides.",
+"The bottom middle square, directly below the umbilical region, is the hypogastric region. The iliac regions are on its sides.",
+"The lower horizontal line is parallel to the first one and goes through the highest points of the iliac crests seen from the front.",
+"The upper horizontal line is parallel to the umbilical line, at the level of the lowest points of the tenth costal cartilages.",
+"The 2 vertical lines are parallel to the umbilical line and go through the midclavicular line and the mammillary points.",
+"The slides divide the body into 3 segments for study: head and neck, torso and extremities.",
+"The head is divided into the skull and the face.",
+"The neck is the structure that separates the head from the thorax.",
+"The upper limbs are formed by the arm, the forearm and the hand.",
+"The lower limbs are formed by the thigh, the leg and the foot.",
+"The 2 main cavities are the dorsal and the ventral cavity. The others (cranial, spinal, thoracic, abdominopelvic) are divisions of those two.",
+"Cavities are hollow areas whose main purpose is to house the vital organs of the body.",
+"The cranial cavity is the upper division of the dorsal cavity, and it is where the brain is.",
+"The spinal (vertebral) cavity is formed by the vertebrae, and inside it houses the spinal cord.",
+"The spinal cavity is formed by 5 sections of vertebrae: 7 cervical, 12 thoracic, 5 lumbar, the sacrum and the coccyx.",
+"The spine has 12 thoracic vertebrae. The other sections are 7 cervical and 5 lumbar, plus the sacrum and coccyx.",
+"The diaphragm divides the ventral cavity into the thoracic cavity above and the abdominopelvic cavity below. It is shaped like a parachute.",
+"The mediastinum surrounds the esophagus, trachea, thymus gland and heart. The lungs sit in the compartments on either side of it.",
+"The abdominal cavity contains the stomach, liver, gallbladder, pancreas, spleen, kidneys, intestines and ureters. The heart, trachea and thymus are in the thorax.",
+"The pelvic cavity houses the urinary bladder, the colon and rectum, and the reproductive organs. The stomach, liver and spleen are in the abdominal cavity.",
+"The colon and rectum are the last parts of the large intestine, and they are housed in the pelvic cavity.",
+"The other cavities in the head are the oral, nasal and orbital cavities and the ear canal. The pelvic, abdominal and thoracic cavities are in the trunk.",
+"The slide describes the diaphragm as shaped like a parachute. It is the muscle that divides the thoracic cavity from the abdominopelvic cavity.",
+"Adipose tissue is another name for fat tissue.",
+"The slide lists 3 uses of adipose tissue: store energy, protect the organs and insulate against cold. The other options belong to other tissues or are not on that list.",
+"Subcutaneous means under the skin. Adipose tissue is also found on the surface of the heart and around the kidneys.",
+"Blood plasma is 92% water. The remaining 8% is solutes.",
+"Albumin is one of the plasma proteins, together with globulin and fibrinogen. Sodium is an electrolyte, glucose is a nutrient and urea is a waste.",
+"The nitrogenous wastes in plasma are urea, ammonia and uric acid. Albumin and fibrinogen are proteins and glucose is a nutrient.",
+"Skeletal (voluntary) muscle is anchored by tendons to the bones. Smooth and cardiac muscle are involuntary.",
+"Cardiac muscle is involuntary and is ONLY found in the heart.",
+"Smooth (involuntary) muscle is found within the walls of organs and structures like the esophagus, blood vessels and the arrector pili in the skin.",
+"Nervous tissue is composed of neurons (nerve cells), which receive and transmit impulses.",
+"The functions of nervous tissue are sensory input, integration, control of muscles and glands, homeostasis and mental activity."
+];
+Q.forEach(function(q,k){q.push(E[k])});
+var Q2=[
+[7,"The psychological dimension studies...","The mind, personality and interpersonal relations","The laws, relations and culture of man","Body structure and organs","Diet and exercise habits","The psychological dimension studies the mind, personality and interpersonal relations. The laws, relations and culture belong to the social dimension."],
+[7,"The social dimension studies...","The laws, the relations and the culture of man","The mind, personality and interpersonal relations","The chemical reactions of the body","Only genetic inheritance","The social dimension studies the laws, the relations and the culture of man."],
+[7,"The Id is...","The set of uncoordinated instinctual trends","The critical and moralizing role","The organized, realistic mediator","The ability to memorize","The Id is the set of uncoordinated instinctual trends. The Super-Ego is critical and moralizing, and the Ego mediates."],
+[7,"Which part of the mind plays the critical and moralizing role?","Super-Ego","Id","Ego","Intuition","The Super-Ego is the critical and moralizing part, and it can stop you from doing things your Id may want."],
+[7,"The Ego is...","The organized, realistic part that mediates between the Id and the Super-Ego","The set of instinctual trends","The critical and moralizing role","The part that stores memories","The Ego is the realistic, organized part that mediates between the desires of the Id and the Super-Ego."],
+[7,"Which of these is a psychological need?","Security","Compassion","Adaptation","Communication","Security is listed among the psychological needs. Compassion, adaptation and communication are social needs."],
+[7,"Which of these is a social capability?","Cooperate","Memorization","Intuition","Analysis","Cooperate is a social capability. Memorization, intuition and analysis are psychological capabilities."],
+[7,"The Venn diagram of the three dimensions of man shows which overlapping dimensions?","Biological, psychological and social","Physical, chemical and metabolic","Host, agent and environment","Id, ego and super-ego","The diagram overlaps the biological, psychological and social dimensions, and the center is Man."],
+[8,"Lifestyle is...","The sum of all the behaviors and habits of a person","A genetic trait","A type of disease","Only the diet a person follows","Lifestyle is the sum of all behaviors and habits, and it impacts the quality of future life."],
+[8,"A risk factor is...","A condition that makes the risk of contracting a specific disease higher","A cause of homeostasis","A type of infectious agent","A medical treatment","Risk factors are conditions that raise the risk of a specific disease. They can be voluntary or involuntary."],
+[8,"Smoking raises the probability of...","Lung or cardiovascular disease and cancer","Hepatic and renal failure","Metabolic syndrome only","Bone fractures","The slide links smoking to lung and cardiovascular disease and cancer. Hepatic and renal failure are linked to drinking."],
+[8,"Drinking raises the probability of...","Hepatic and renal failure","Lung disease and cancer","Insulin resistance only","Hair loss","The slide links drinking to hepatic and renal failure. Smoking is linked to lung and cardiovascular disease."],
+[8,"Which influence is the pressure of groups, where we need to belong?","Friendship","Cultural","Communication media","Location","Friendship works through group pressure: the need to belong can push a person into dangerous habits to feel accepted."],
+[8,"Which influence is the neighborhood or geographical place where the person lives?","Location","Cultural","Friendship","Communication media","Location is the place where the individual lives, and it influences lifestyle."],
+[8,"Accepting our lifestyle choices with responsibility indicates...","Personal maturity","Genetic inheritance","Homeostasis","Virulence","Accepting responsibility for our choices indicates personal maturity, because we alone are responsible for the results."],
+[8,"How much exercise does a healthy lifestyle include?","20 to 30 minutes at least 3 times a week","10 minutes once a month","2 hours once a month","1 hour every day","The slide recommends sessions of 20 to 30 minutes of exercise or physical activity at least 3 times a week."],
+[9,"According to the WHO, health is...","A state of complete physical, mental and social well-being, not merely the absence of disease","The absence of disease","Remaining stable or the same","Any condition that impairs normal function","The WHO definition includes physical, mental and social well-being, not just the absence of disease."],
+[9,"Medically, health can be defined as...","The absence of disease","Complete physical, mental and social well-being","A good lifestyle","The presence of an agent","The medical definition is the narrow one: the absence of disease. The WHO definition is broader."],
+[9,"René Dubos said that health or disease express...","The success or failure of the organism to respond adaptively to environmental challenges","Only genetic inheritance","The absence of disease","The lifestyle choices alone","Dubos described health and disease as success or failure of the organism in adapting to environmental challenges."],
+[9,"Disease is defined as...","Any condition that impairs normal function and is associated with dysfunction of homeostasis","A state of complete well-being","The sum of behaviors and habits","A living being that houses an agent","Disease impairs normal function and is associated with dysfunction of normal homeostasis."],
+[9,"Homeostasis means...","Remaining stable or remaining the same","Rapid change","Invading tissues","Producing energy","It comes from the Greek homeo (constant) and stasis (stable): remaining stable or the same."],
+[9,"What happens to homeostasis when a disease affects the body?","It is interrupted and the equilibrium is broken","It becomes stronger","It stays the same","It turns into metabolism","A disease interrupts homeostasis, which breaks the equilibrium, and health is lost."],
+[9,"Which external factors can affect homeostasis?","The weather and stress","Eye color","Blood type","Height","The slide names external factors like the weather and stress."],
+[9,"Which organs are bound to homeostasis?","All the organs in the body","Only the heart","Only the brain","Only the diseased organs","The slide states that all the organs in the body are bound to homeostasis."],
+[10,"A host is...","Any living being that allows the nourishment, subsistence or housing of a causal agent","Any power or substance capable of harming the organism","The ability to invade tissues","A type of metabolic disease","A host houses or nourishes the causal agent. The agent is the harmful power or substance itself."],
+[10,"An agent is...","Any power, principle or substance capable of acting and harming the organism","A living being that houses a causal agent","The sum of habits","A state of well-being","An agent can harm the organism, and its presence produces a disease."],
+[10,"Which is an abstract factor that affects our health?","Genetic inheritance","Physical environment","Social behavior","Medical treatment","Genetic inheritance is the abstract factor on the slide. Physical environment and social behavior are the more direct ones."],
+[10,"Pathogenicity is...","The potential capacity of certain microbes or viruses to cause a disease","The ability to invade the tissues of the host","The capability of a substance to provoke harm","The resistance of the host","Pathogenicity is the potential capacity to cause a disease. Virulence is the ability to invade tissues."],
+[10,"Virulence is...","The ability of the organism or parasite to invade the tissues of the host","The potential capacity to cause a disease","The capability of a substance to provoke harm","A change in temperature","Virulence is the ability to invade the host's tissues."],
+[10,"Physical agents include...","Changes in temperature, pressure, radiation and electricity","Viruses and bacteria","Drugs and toxic substances","Urea and ammonia","The slide lists temperature change, gas or liquid pressure, radiation and electricity as physical agents."],
+[10,"The most prominent groups of chemical agents are...","Drugs and toxic substances","Radiation and electricity","Bacteria and fungi","Genes and proteins","The slide says the most prominent and important chemical agents are drugs and toxic substances."],
+[10,"A metabolic disease is when there are...","Abnormal chemical reactions that interrupt the normal process","Microbes that invade the tissues","Changes in temperature","Problems in group pressure","Metabolic diseases involve abnormal chemical reactions that produce a lot or not enough for the body to function properly."],
+[10,"Which is part of metabolic syndrome (Syndrome X)?","Insulin resistance","Low blood pressure","High HDL-cholesterol","Low triglycerides","Syndrome X: central obesity, high blood pressure, high triglycerides, low HDL-cholesterol and insulin resistance."],
+[10,"Which four factors surround Health in the diagram?","Chemical, infectious, metabolic and physical","Host, agent, id and ego","Cultural, friendship, media and location","Biological, psychological, social and chemical","The diagram around Health shows chemical, infectious, metabolic and physical factors."],
+[10,"Which is one of the four classes of diseases in the classification?","Degenerative","Cultural","Anabolic","Psychological","The classification chart has infectocontagious, degenerative, deficiencies and work related diseases."]
+];
+Q=Q.concat(Q2);
+var Q3=[
+[11,"Epidemiology is the part of Medicine that studies...","The incidence, distribution and ethology of diseases","The structure of the organs","The functions of cells","The mind and personality","The slide defines epidemiology as the study of the incidence, distribution and ethology of diseases."],
+[11,"Epidemiology helps us gather information on a specific disease in order to...","Take the right decisions when containing an outbreak","Replace the diagnosis","Divide the body into planes","Measure the Id and Ego","Its important role is giving the information needed to take the right decisions when containing an outbreak."],
+[11,"The natural history of disease is the description of...","The uninterrupted progression of a disease from exposure to causal agents until recovery or death","The shape of the body in standard position","The habits of a person","The classes of infectious agents","It follows the disease in an individual without interruption, from exposure to the causal agents until recovery or death."],
+[11,"The natural history of a disease starts at the moment of...","Exposure to causal agents","Symptoms appearing","Diagnosis","Therapy beginning","It runs from exposure to causal agents until recovery or death."],
+[11,"Which is a path a disease can follow if health is not restored?","Chronic","Pre-pathogenic","Primary","Preclinical","The slide lists acute, chronic, consequences of the disease and death as the possible paths."],
+[11,"Which phase comes between the biological onset of disease and the appearance of symptoms?","Preclinical phase","Clinical phase","Outcome","Rehabilitation","The preclinical phase is when the disease has started but there are no symptoms yet."],
+[11,"The clinical phase begins when...","Symptoms appear","The disease starts biologically","Screening takes place","The outcome is known","On the timeline, the clinical phase starts when symptoms appear, followed by diagnosis and therapy."],
+[12,"How many levels of prevention are there?","3","2","4","5","There are 3 levels: primary, secondary and tertiary prevention."],
+[12,"Primary prevention focuses on...","Health promotion and protection","Diagnosis and early treatment","Restoration and rehabilitation","Treating complications","Primary prevention promotes health and protects against specific problems, for example with nutrition, health education and immunizations."],
+[12,"Primary prevention occurs in the...","Pre-pathogenic stage","Pre-clinical and clinical stage","Stage of disability","Outcome stage","Primary prevention acts before the disease starts, in the pre-pathogenic stage."],
+[12,"Which is an example of primary prevention?","Immunizations","A physical exam to find early disease","Physical rehabilitation","Treating a complication","Immunizations, vitamins and hand washing are behaviors that actively avoid illness."],
+[12,"Secondary prevention focuses on...","Diagnosis and early treatment, limiting the progress of the disease","Health promotion","Rehabilitation","Fire safety","Secondary prevention identifies the disease early and limits its progress and complications."],
+[12,"Secondary prevention occurs in the...","Pre-clinical and clinical stages","Pre-pathogenic stage","Stage of disability only","Stage of immunization","Secondary prevention acts in the pre-clinical and clinical stages, to catch disease early and limit disability."],
+[12,"Which is an example of a secondary prevention intervention?","A physical exam or dental check","Immunizations","A fire safety program","Rehabilitation therapy","Physical exams and dental checks are interventions to alleviate health problems that are caught early."],
+[12,"Tertiary prevention focuses on...","Restoration and rehabilitation","Health promotion","Early diagnosis","Specific protection","Tertiary prevention restores and rehabilitates the client to the optimal level of health."],
+[12,"Tertiary prevention occurs in the stage of...","Disability","Pre-pathogenic period","Exposure","Screening","It begins after an illness or disability is fixed and stabilized, in the stage of disability."],
+[12,"In the prevention table, what does the pre-pathogenic period involve?","Agent, host and environment","Complicated patients","Patients with sequelae","Rehabilitation","The pre-pathogenic period involves the agent, host and environment, before the disease is established."],
+[12,"Tertiary prevention rehabilitation covers which areas?","Physical, mental and social","Chemical, infectious and metabolic","Acute, chronic and death","Cultural, friendship and location","The prevention table lists rehabilitation as physical, mental and social."],
+[12,"Knowing your past medical history and family diseases lets you...","Know your health risks","Avoid all diseases","Skip preventive actions","Replace the doctor","Your medical history and family diseases show your health risks. It also helps you seek medical attention earlier and take preventive actions."]
+];
+Q=Q.concat(Q3);
+var N=15,cfg={n:15,t:-1},HK='anatomyGuideHistory';
+var quiz=document.getElementById('quiz'),qs,i,res;
+
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function hist(){try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}}
+function saveHist(p,r){try{var a=hist();a.push({p:p,r:r,d:new Date().toLocaleDateString()});localStorage.setItem(HK,JSON.stringify(a.slice(-8)))}catch(e){}}
+
+function pool(){return cfg.t<0?Q:Q.filter(function(q){return q[0]===cfg.t})}
+function maxQ(){return cfg.t<0?Q.length:Math.min(15,pool().length)}
+function setCfg(k,v,sel){cfg[k]=v;intro();var e=quiz.querySelector(sel);if(e)e.focus()}
+function intro(){
+  var max=maxQ(),size=pool().length;
+  if(cfg.n>max)cfg.n=max;
+  var counts=[5,10,15,20,30].filter(function(v){return v<max});counts.push(max);
+  var tb='<button type="button" class="seg" data-t="-1" aria-pressed="'+(cfg.t<0)+'">All topics</button>'+
+    T.map(function(t,k){return '<button type="button" class="seg" data-t="'+k+'" aria-pressed="'+(cfg.t===k)+'">'+esc(t[0])+'</button>'}).join('');
+  var cb=counts.map(function(v){
+    var lab=v===max?(max===size?'All '+v:v+' (max)'):String(v);
+    return '<button type="button" class="seg" data-n="'+v+'" aria-pressed="'+(cfg.n===v)+'">'+lab+'</button>'}).join('');
+  var h=hist(),last=h.length?'<p class="meta">Last attempt: '+h[h.length-1].p+'% ('+h[h.length-1].d+')</p>':'';
+  quiz.innerHTML='<div class="card"><h3 style="margin-top:0">Topic</h3><div role="group" aria-label="Topic">'+tb+'</div>'+
+    '<p class="meta">'+(cfg.t<0?'Questions come from every topic.':'Only questions about '+esc(T[cfg.t][0])+'. Single-topic tests are capped at 15 questions.')+'</p>'+
+    '<h3>Number of questions</h3><div role="group" aria-label="Number of questions">'+cb+'</div>'+last+
+    '<button class="btn" type="button" id="go">Start test ('+cfg.n+' questions)</button></div>';
+  quiz.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(){setCfg('t',+x.dataset.t,'[data-t="'+x.dataset.t+'"]')}});
+  quiz.querySelectorAll('[data-n]').forEach(function(x){x.onclick=function(){setCfg('n',+x.dataset.n,'[data-n="'+x.dataset.n+'"]')}});
+  document.getElementById('go').onclick=start;
+}
+function start(){
+  var p=pool();N=Math.min(cfg.n,p.length,cfg.t<0?Q.length:15);
+  qs=shuffle(p).slice(0,N).map(function(q){return{t:q[0],q:q[1],a:q[2],o:shuffle(q.slice(2,6)),e:q[6]}});
+  i=0;res=[];ask();
+}
+function ask(){
+  var q=qs[i],o='';
+  q.o.forEach(function(x,k){o+='<button type="button" class="opt" data-k="'+k+'">'+esc(x)+'</button>'});
+  quiz.innerHTML='<div class="card"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+N+'" aria-valuenow="'+i+'"><i style="width:'+(i/N*100)+'%"></i></div>'+
+    '<p class="meta">Question '+(i+1)+' of '+N+'</p><p class="qtext">'+esc(q.q)+'</p><div id="opts">'+o+'</div><div id="fb"></div></div>';
+  var btns=quiz.querySelectorAll('.opt');
+  btns.forEach(function(b){b.onclick=function(){pick(q,b,btns)}});
+}
+function pick(q,b,btns){
+  var c=q.o[+b.dataset.k],ok=c===q.a;
+  res.push({t:q.t,q:q.q,a:q.a,c:c,ok:ok,e:q.e});
+  btns.forEach(function(x){x.disabled=true;var v=q.o[+x.dataset.k];if(v===q.a)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  var last=i===N-1;
+  document.getElementById('fb').innerHTML='<p><b>'+(ok?'Correct.':'Not quite. The correct answer is: '+esc(q.a))+'</b></p><p class="why"><b>Why:</b> '+esc(q.e)+'</p><button class="btn" type="button" id="nx">'+(last?'See results':'Next question')+'</button>';
+  var nx=document.getElementById('nx');nx.focus();
+  nx.onclick=function(){if(last)finish();else{i++;ask()}};
+}
+function finish(){
+  var right=res.filter(function(r){return r.ok}).length,p=Math.round(right/N*100);
+  var prev=hist(),before=prev.length?prev[prev.length-1].p:null;
+  saveHist(p,right);var h=hist();
+  var st=T.map(function(){return{r:0,n:0}});
+  res.forEach(function(r){st[r.t].n++;if(r.ok)st[r.t].r++});
+  var rows='',weak=[];
+  st.forEach(function(s,k){
+    if(!s.n)return;var pc=Math.round(s.r/s.n*100),low=pc<70;
+    if(low)weak.push(k);
+    rows+='<div class="row"><span>'+esc(T[k][0])+'</span><div class="bar '+(low?'low':'good')+'"><i style="width:'+pc+'%"></i></div><b>'+s.r+'/'+s.n+'</b></div>';
+  });
+  weak.sort(function(a,b){return st[a].r/st[a].n-st[b].r/st[b].n});
+  var msg=p>=90?'Excellent. You are ready.':p>=70?'Good. A little more review and you are set.':'Keep going. Review the topics below and try again.';
+  var trend=before===null?'This is your first saved attempt.':(p>before?'Up '+(p-before)+' points from your last attempt.':p<before?'Down '+(before-p)+' points from your last attempt.':'Same as your last attempt.');
+  var improve='';
+  if(!weak.length){improve='<p>No weak topics this time. Every topic is at 70% or above.</p>'}
+  else{
+    improve='<p>Topics under 70%. Open the guide section and review:</p><ul>'+weak.map(function(k){return '<li><a href="#'+T[k][1]+'"><b>'+esc(T[k][0])+'</b></a> ('+st[k].r+' of '+st[k].n+' correct)</li>'}).join('')+'</ul>';
+  }
+  var missed=res.filter(function(r){return !r.ok}).map(function(r){return '<div class="miss"><b>'+esc(r.q)+'</b><br>Your answer: '+esc(r.c)+'<br>Correct: '+esc(r.a)+'<br><span style="color:var(--muted)">'+esc(r.e)+'</span></div>'}).join('');
+  var hb=h.map(function(x,k){return '<div class="row"><span>'+esc(x.d)+(k===h.length-1?' (now)':'')+'</span><div class="bar '+(x.p<70?'low':'good')+'"><i style="width:'+x.p+'%"></i></div><b>'+x.p+'%</b></div>'}).join('');
+  quiz.innerHTML=
+   '<div class="card"><div class="score">'+p+'%</div><p><b>'+right+' of '+N+' correct.</b> '+msg+'</p><div class="bar"><i style="width:'+p+'%"></i></div></div>'+
+   '<h3>Results by topic</h3><div class="card">'+rows+'</div>'+
+   '<h3>Concepts to improve</h3><div class="card">'+improve+(missed?'<h3 style="font-size:1rem">Questions you missed</h3>'+missed:'')+'</div>'+
+   '<h3>Your progress</h3><div class="card"><p>'+trend+'</p>'+hb+'<p class="meta">Saved in this browser only (last 8 attempts).</p></div>'+
+   '<button class="btn" type="button" id="again">Retake with new questions</button> <button class="btn" type="button" id="settings" style="background:var(--surface);color:var(--ink);border:1px solid var(--line)">Change settings</button>';
+  document.getElementById('again').onclick=start;
+  document.getElementById('settings').onclick=function(){intro();window.scrollTo(0,0)};
+  window.scrollTo(0,0);
+}
+
+function route(){
+  var t=location.hash==='#test';
+  document.getElementById('guide-view').hidden=t;
+  document.getElementById('test-view').hidden=!t;
+  document.getElementById('guide-links').hidden=t;
+  var g=document.getElementById('v-guide'),tt=document.getElementById('v-test');
+  if(t){tt.setAttribute('aria-current','page');g.removeAttribute('aria-current');if(!quiz.innerHTML)intro()}
+  else{g.setAttribute('aria-current','page');tt.removeAttribute('aria-current');
+    var el=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(el)el.scrollIntoView();else window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
